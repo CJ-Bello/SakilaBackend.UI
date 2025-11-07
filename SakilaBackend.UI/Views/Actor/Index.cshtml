@@ -1,0 +1,26 @@
+﻿@model IEnumerable<SakilaBackend.UI.Models.DTO.ActorDto>
+
+<h2>Actors</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Actor</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>FirstName</th>
+            <th>LastName</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var actor in Model)
+        {
+            <tr>
+                <td>@actor.FirstName</td>
+                <td>@actor.LastName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@actor.ActorId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@actor.ActorId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

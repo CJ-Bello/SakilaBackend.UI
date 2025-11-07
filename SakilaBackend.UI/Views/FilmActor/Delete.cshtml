@@ -1,0 +1,26 @@
+﻿@model SakilaBackend.UI.Models.DTO.FilmActorDto
+
+@{
+    ViewData["Title"] = "Delete Film-Actor";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="alert alert-danger">
+    <strong>Are you sure?</strong> This will remove the link between this Film and Actor.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Film ID</dt>
+    <dd class="col-sm-9">@Model.FilmId</dd>
+
+    <dt class="col-sm-3">Actor ID</dt>
+    <dd class="col-sm-9">@Model.ActorId</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="FilmId" />
+    <input type="hidden" asp-for="ActorId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

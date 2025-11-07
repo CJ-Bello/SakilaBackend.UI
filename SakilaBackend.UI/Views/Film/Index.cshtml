@@ -1,0 +1,29 @@
+﻿@model IEnumerable<SakilaBackend.UI.Models.DTO.FilmDto>
+
+<h2>Films</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Film</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Release Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var film in Model)
+        {
+            <tr>
+                <td>@film.Title</td>
+                <td>@film.Description</td>
+                <td>@film.ReleaseYear</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@film.FilmId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@film.FilmId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

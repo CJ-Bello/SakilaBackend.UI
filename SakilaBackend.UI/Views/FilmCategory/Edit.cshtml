@@ -1,0 +1,33 @@
+﻿@model SakilaBackend.UI.Models.DTO.FilmCategoryDto
+
+@{
+    ViewData["Title"] = "Edit Film-Category";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="FilmId" />
+    <input type="hidden" asp-for="CategoryId" />
+
+    <p>Editing relationship for:</p>
+    <ul>
+        <li><strong>Film ID:</strong> @Model.FilmId</li>
+        <li><strong>Category ID:</strong> @Model.CategoryId</li>
+    </ul>
+
+    <p class="text-muted">You can update IDs if necessary:</p>
+
+    <div class="form-group mb-3">
+        <label asp-for="FilmId" class="form-label">Film ID</label>
+        <input asp-for="FilmId" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CategoryId" class="form-label">Category ID</label>
+        <input asp-for="CategoryId" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

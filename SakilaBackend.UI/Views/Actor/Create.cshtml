@@ -1,0 +1,15 @@
+﻿@model SakilaBackend.UI.Models.DTO.ActorDto
+
+<h2>Add New Actor</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>FirstName</label>
+        <input asp-for="FirstName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>LastName</label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success mt-2">Save</button>
+</form>
